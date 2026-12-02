@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. The step planner: build a desk day from walking blocks, compute steps and brisk minutes in your browser, and read the day against two published dose-response curves. Two switches show how a pass mark and a step total misjudge a good day.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The step planner - learn walking with phoebe">
+<meta property="og:description" content="Session 4 of 6. Five changes take a desk day from 3,870 to 9,735 steps and 47 brisk minutes. A 10,000-or-nothing rule calls every one of them a miss.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-walking-with-phoebe/courses/04-the-step-planner.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-walking-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The step planner - learn walking with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. A desk day built from walking blocks, read against two published curves, computed in your browser.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-walking-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · The step planner - learn walking with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-walking-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Walking with Phoebe · Session 4 of 6</div>
+    <h1>The <span class="accent">step planner</span></h1>
+    <p class="sub">Tonight the walking plan stops being arithmetic on paper. You build a desk day from blocks, the commute, walking meetings, a lunch walk, stairs, and the planner computes it in your browser: total steps, brisk minutes, a five-day week, and where the day sits on two published curves. Then you flip two switches that misjudge a good day, so you recognise both mistakes when someone else makes them.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Bench night</span>
+      <span class="chip audience">Desk workers and team leads</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · How it computes, the ladder, two traps</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: run the planner</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Three sessions gave Ashgrove three pieces: a baseline day (session 1), a brisk pace (session 2) and two walking meetings with a seated fallback (session 3). Tonight they go into one planner, alongside the two changes still to come: a lunch walk and a brisk commute. Every number below is computed in the page from published curve points and a few stated assumptions. Change any of them and the numbers change with you.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>What the planner is not.</strong> It does not predict your health. The curves are population associations from observational cohorts, read off a published review; the planner places a day on them and nothing more. Not medical advice: if you have a condition, pain or an injury, talk to a clinician before walking more or faster.</p>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> Section 4 of Ashgrove's walking plan: the six-rung ladder with steps, brisk minutes and both curve readings for every rung, the two traps written down in one line each, and your own planned day, entered and read.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers how the planner computes</span>
+      <h2>Minutes times pace, plus one modelled guess</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The planner does three things you could do by hand: multiply each walk's minutes by its steps per minute, add a modelled number of incidental steps for the hours at a desk, and look the total up on two published curves. Brisk minutes are counted separately, because a day's step total cannot tell you its pace.</p>
+
+<figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How the step planner computes a day. Desk hours times a modelled 250 incidental steps an hour gives incidental steps. Each walking block's minutes times its steps per minute gives its steps; blocks at 100 steps a minute or more add their minutes to brisk minutes. Steps add up to the day's total, which is looked up on two published curves; brisk minutes times five workdays are compared with the WHO's 150 minutes a week.">
+        <defs>
+          <filter id="w4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="w4aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#806D29" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="w4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#262010" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .w4aH { font: 800 12px Inter, sans-serif; fill: #262010; }
+          .w4aL { font: 600 12px Inter, sans-serif; fill: #262010; }
+          .w4aS { font: 400 11px Inter, sans-serif; fill: #5C5440; }
+          .w4aB { font: 800 11px Inter, sans-serif; fill: #7A3418; }
+          .w4aV { font: 800 18px Inter, sans-serif; fill: #4E4214; }
+          .w4aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .w4aA { font: 700 11px Inter, sans-serif; fill: #4E4214; }
+          .w4aN { font: 400 12px Inter, sans-serif; fill: #5C5440; }
+        </style>
+        <text class="w4aH" x="30" y="30">WHAT THE PLANNER DOES WITH YOUR DAY, IN THREE MOVES</text>
+        <g filter="url(#w4aSk)" fill="none" stroke="#262010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="70" width="230" height="64" rx="10" fill="#F8F3E3" transform="rotate(-0.6 155.0 102.0)"/>
+          <rect x="40" y="160" width="230" height="64" rx="10" fill="#FFFFFF" transform="rotate(0.5 155.0 192.0)"/>
+          <rect x="340" y="112" width="200" height="70" rx="10" fill="#F0A07C" transform="rotate(-0.4 440.0 147.0)"/>
+          <rect x="610" y="60" width="240" height="70" rx="10" fill="#F8F3E3" transform="rotate(0.4 730.0 95.0)"/>
+          <rect x="610" y="170" width="240" height="70" rx="10" fill="#F8F3E3" transform="rotate(-0.5 730.0 205.0)"/>
+          <path d="M274 102 C300 110 312 128 336 136" marker-end="url(#w4aAr)"/>
+          <path d="M274 192 C300 186 312 168 336 160" marker-end="url(#w4aAr)"/>
+          <path d="M544 136 C570 120 584 104 606 98" marker-end="url(#w4aAr)"/>
+          <path d="M274 210 C420 250 520 240 606 210" marker-end="url(#w4aAr)"/>
+        </g>
+        <text class="w4aL" x="56" y="96">Desk hours x 250 an hour</text>
+        <text class="w4aB" x="56" y="116">incidental: modelled</text>
+        <text class="w4aL" x="56" y="186">Each block: minutes x pace</text>
+        <text class="w4aS" x="56" y="206">e.g. 18 min x 90 = 1,620</text>
+        <text class="w4aH" x="440" y="142" text-anchor="middle">Total steps</text>
+        <text class="w4aL" x="440" y="162" text-anchor="middle">e.g. 3,870</text>
+        <text class="w4aL" x="626" y="88">Look up on two curves</text>
+        <text class="w4aS" x="626" y="108">interpolate between points only</text>
+        <text class="w4aL" x="626" y="198">Brisk minutes x 5 days</text>
+        <text class="w4aS" x="626" y="218">blocks at 100+ steps/min, vs 150</text>
+        <text class="w4aA" x="440" y="262" text-anchor="middle">brisk minutes skip the total</text>
+        <text class="w4aN" x="30" y="300">Two outputs, never merged: where the day sits on the published curves, and whether its brisk minutes reach</text>
+        <text class="w4aN" x="30" y="318">the WHO's weekly 150. A day can do well on one and badly on the other.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the planner multiplies minutes by pace, adds the modelled incidental steps, and reads two separate things off the result</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Every input, and which ones are assumptions<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Input</th><th>Default</th><th>Where it comes from</th></tr>
+          <tr><td>Steps per minute on each block</td><td>you set it</td><td>Your own count (session 2). 90 is a relaxed walk; 100 or more is brisk.</td></tr>
+          <tr><td>Brisk line</td><td>100 steps/min</td><td>CADENCE-Adults heuristic for moderate intensity, Tudor-Locke et al. 2019</td></tr>
+          <tr><td>Incidental steps per desk hour</td><td>250</td><td><strong>Modelled.</strong> A constructed guess; change it, and use your device's number if you trust it</td></tr>
+          <tr><td>Desk hours</td><td>9</td><td>Constructed Ashgrove day</td></tr>
+          <tr><td>Week</td><td>5 workdays</td><td>Workdays only; weekends are not modelled</td></tr>
+          <tr><td>Weekly brisk line</td><td>150 min</td><td>WHO 2020: 150 to 300 minutes of moderate activity a week</td></tr>
+          <tr><td>Curves</td><td>13 points</td><td>Paluch et al. 2026: risk at every 1,000 steps, two age groups (11 published values plus each reference group)</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>How the curve lookup works<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each curve is a list of published points: for adults 60 and over, 3,000 steps (1.00), 4,000 (0.79), 5,000 (0.63), 6,000 (0.54), 7,000 (0.49), 8,000 (0.47), 9,000 (0.45); for adults under 60, 5,000 (1.00) up to 10,000 (0.64). A day that lands on a point reads that point. A day between two points reads a straight line between them, labelled "interpolated". The paper's own curve is a smooth spline, so a straight line is an approximation, and the widget says so.</p>
+        <p>A day below the first point or past the last one gets no value at all. That is a deliberate choice: the review stops there, and drawing the line further would invent evidence. The figure in the build-along shows the three cases.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Why the incidental guess gets its own label.</strong> Paluch's 2026 review notes that daily step estimates from different devices can differ by 20% or more, and that wearing a device on the wrist, hip or waist changes the count. The incidental steps of a desk day are exactly the steps devices disagree on most. Treat 250 an hour as a placeholder you replace, not a fact.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the Ashgrove ladder</span>
+      <h2>Six rungs, each one change</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The ladder adds one change at a time to Ashgrove's baseline, in the order a desk worker would try them: get off a stop early, walk two meetings, take a lunch walk, then walk the commute briskly. The last rung asks what survives a wet day.</p>
+
+<figure class="zoomable">
+      <svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Ashgrove ladder computed on the planner. Baseline 3,870 steps, 0 brisk minutes. Plus one stop early 5,130, 0. Plus two walking meetings 7,680, 0. Plus a lunch walk 9,255, 15. Plus brisk pace on the commute 9,735, 47. Wet-day plan 7,150, 42. No rung reaches 10,000.">
+        <defs>
+          <filter id="w4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="w4bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#806D29" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="w4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#262010" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .w4bH { font: 800 12px Inter, sans-serif; fill: #262010; }
+          .w4bL { font: 600 12px Inter, sans-serif; fill: #262010; }
+          .w4bS { font: 400 11px Inter, sans-serif; fill: #5C5440; }
+          .w4bB { font: 800 11px Inter, sans-serif; fill: #7A3418; }
+          .w4bV { font: 800 18px Inter, sans-serif; fill: #4E4214; }
+          .w4bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .w4bA { font: 700 11px Inter, sans-serif; fill: #4E4214; }
+          .w4bN { font: 400 12px Inter, sans-serif; fill: #5C5440; }
+        </style>
+        <text class="w4bH" x="30" y="30">ASHGROVE'S LADDER, AS THE PLANNER COMPUTES IT (CONSTRUCTED)</text>
+        <g filter="url(#w4bSk)" fill="none" stroke="#262010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="270" y="62" width="181.9" height="30" rx="6" fill="url(#w4bHc)" transform="rotate(-0.4 360.9 77)"/>
+          <rect x="270" y="114" width="241.1" height="30" rx="6" fill="#E3D6A6" transform="rotate(0.4 390.6 129)"/>
+          <rect x="270" y="166" width="361.0" height="30" rx="6" fill="#E3D6A6" transform="rotate(-0.4 450.5 181)"/>
+          <rect x="270" y="218" width="435.0" height="30" rx="6" fill="#E3D6A6" transform="rotate(0.4 487.5 233)"/>
+          <rect x="270" y="270" width="457.5" height="30" rx="6" fill="#E3D6A6" transform="rotate(-0.4 498.8 285)"/>
+          <rect x="270" y="322" width="336.0" height="30" rx="6" fill="#F0A07C" transform="rotate(0.4 438.0 337)"/>
+          <path d="M740.0 52 L740.0 370" stroke="#7A3418" stroke-width="2" stroke-dasharray="5 5"/>
+        </g>
+        <text class="w4bL" x="258" y="82" text-anchor="end">Ashgrove baseline</text>
+        <text class="w4bH" x="441.89" y="82" text-anchor="end">3,870</text>
+        <text class="w4bS" x="790" y="82" text-anchor="middle">0 brisk</text>
+        <text class="w4bL" x="258" y="134" text-anchor="end">+ one stop early</text>
+        <text class="w4bH" x="501.11" y="134" text-anchor="end">5,130</text>
+        <text class="w4bS" x="790" y="134" text-anchor="middle">0 brisk</text>
+        <text class="w4bL" x="258" y="186" text-anchor="end">+ two walking meetings</text>
+        <text class="w4bH" x="620.96" y="186" text-anchor="end">7,680</text>
+        <text class="w4bS" x="790" y="186" text-anchor="middle">0 brisk</text>
+        <text class="w4bL" x="258" y="238" text-anchor="end">+ lunch walk</text>
+        <text class="w4bH" x="694.985" y="238" text-anchor="end">9,255</text>
+        <text class="w4bS" x="790" y="238" text-anchor="middle">15 brisk</text>
+        <text class="w4bL" x="258" y="290" text-anchor="end">+ brisk pace on the commute</text>
+        <text class="w4bH" x="717.545" y="290" text-anchor="end">9,735</text>
+        <text class="w4bS" x="790" y="290" text-anchor="middle">47 brisk</text>
+        <text class="w4bL" x="258" y="342" text-anchor="end">Wet-day plan</text>
+        <text class="w4bH" x="596.05" y="342" text-anchor="end">7,150</text>
+        <text class="w4bS" x="790" y="342" text-anchor="middle">42 brisk</text>
+        <text class="w4bS" x="790" y="52" text-anchor="middle">min/day</text>
+        <text class="w4bB" x="734" y="386" text-anchor="end">10,000</text>
+        <text class="w4bN" x="30" y="408">Hatched: the baseline. Terracotta: the wet-day plan. Steps and brisk minutes are separate columns on purpose.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - five changes take the day from 3,870 to 9,735 steps and 47 brisk minutes; the wet-day plan still holds 7,150 and 42</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Reading the ladder<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Rung</th><th>Steps</th><th>Brisk min/day</th><th>60 and over</th><th>Under 60</th></tr>
+          <tr><td>Ashgrove baseline</td><td>3,870</td><td>0</td><td>0.82</td><td>below first point</td></tr>
+          <tr><td>+ one stop early</td><td>5,130</td><td>0</td><td>0.62</td><td>0.98</td></tr>
+          <tr><td>+ two walking meetings</td><td>7,680</td><td>0</td><td>0.48</td><td>0.68</td></tr>
+          <tr><td>+ lunch walk</td><td>9,255</td><td>15</td><td>past last point</td><td>0.63</td></tr>
+          <tr><td>+ brisk pace on the commute</td><td>9,735</td><td>47</td><td>past last point</td><td>0.64</td></tr>
+          <tr><td>Wet-day plan</td><td>7,150</td><td>42</td><td>0.49</td><td>0.71</td></tr>
+        </table>
+        <p>The biggest drops in both curves come early, from the first two changes. By the walking meetings, the older curve is already near its flat part. The last two rungs add few steps but most of the brisk minutes: 47 a day is 235 a week, past the WHO's 150. The wet-day plan keeps 7,150 steps and 42 brisk minutes, which is most of the value of the best day.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why 9,735 reads lower than 9,255 on the under-60 curve<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>On the under-60 curve, 9,255 reads 0.63 and 9,735 reads 0.64. The published points dip to 0.63 at 9,000 and sit at 0.64 at 10,000, so the line between them rises a hair. That is the plateau Paluch describes: past 8,000 the published risk barely moves, and the small wobble is noise around flat, not a sign that more walking hurts. The brisk commute's value on this rung shows up in brisk minutes, not on the curve.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The same shape in a national survey.</strong> Saint-Maurice and colleagues followed 4,840 US adults aged 40 and over for about ten years. Against 4,000 steps a day, 8,000 steps was associated with a hazard ratio of 0.49 and 12,000 with 0.35. Big gain from the first doubling, smaller from the next 4,000: the same steep-then-flatter shape the ladder walks up.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the two traps</span>
+      <h2>Two ways to misread a good day</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The planner has two switches that make it worse on purpose. One replaces the curves with a pass mark. The other slows every walk to just under the brisk line. Both describe mistakes people and step apps make every day.</p>
+
+<figure class="zoomable">
+      <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two traps on the planner. Left: the wet-day plan at 7,150 steps is marked a failure by a 10,000-or-nothing rule, while the curves read it 0.49 on the 60-and-over curve and 0.71 on the under-60 curve. Right: the brisk-commute day at 9,735 steps and 47 brisk minutes becomes 9,265 steps and 0 brisk minutes when every walk slows to 95 steps a minute.">
+        <defs>
+          <filter id="w4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="w4cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#806D29" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="w4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#262010" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .w4cH { font: 800 12px Inter, sans-serif; fill: #262010; }
+          .w4cL { font: 600 12px Inter, sans-serif; fill: #262010; }
+          .w4cS { font: 400 11px Inter, sans-serif; fill: #5C5440; }
+          .w4cB { font: 800 11px Inter, sans-serif; fill: #7A3418; }
+          .w4cV { font: 800 18px Inter, sans-serif; fill: #4E4214; }
+          .w4cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .w4cA { font: 700 11px Inter, sans-serif; fill: #4E4214; }
+          .w4cN { font: 400 12px Inter, sans-serif; fill: #5C5440; }
+        </style>
+        <text class="w4cH" x="30" y="30">TWO WAYS TO MISREAD A GOOD DAY</text>
+        <g filter="url(#w4cSk)" fill="none" stroke="#262010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="50" width="390" height="200" rx="12" fill="#F8F3E3" transform="rotate(-0.4 235 150)"/>
+          <rect x="450" y="50" width="390" height="200" rx="12" fill="#F8F3E3" transform="rotate(0.4 645 150)"/>
+          <rect x="60" y="128" width="170" height="40" rx="8" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="240" y="128" width="170" height="40" rx="8" fill="#FFFFFF" stroke="#806D29"/>
+          <rect x="470" y="128" width="170" height="40" rx="8" fill="#FFFFFF" stroke="#806D29"/>
+          <rect x="650" y="128" width="170" height="40" rx="8" fill="#F0A07C"/>
+          <path d="M640 148 L646 148" marker-end="url(#w4cAr)"/>
+        </g>
+        <text class="w4cH" x="60" y="80">TRAP 1 · 10,000 OR NOTHING</text>
+        <text class="w4cS" x="60" y="100">Wet-day plan, 7,150 steps</text>
+        <text class="w4cL" style="fill:#991B1B" x="145" y="153" text-anchor="middle">rule: missed</text>
+        <text class="w4cL" x="325" y="153" text-anchor="middle">curves: 0.49 / 0.71</text>
+        <text class="w4cS" x="60" y="196">Same day, two verdicts. The rule throws away</text>
+        <text class="w4cS" x="60" y="214">everything below a line the studies never drew.</text>
+        <text class="w4cH" x="470" y="80">TRAP 2 · THE SLOW SHUFFLE</text>
+        <text class="w4cS" x="470" y="100">Brisk-commute day, every walk at 95 steps/min</text>
+        <text class="w4cL" x="555" y="153" text-anchor="middle">9,735 · 47 brisk</text>
+        <text class="w4cL" x="735" y="153" text-anchor="middle">9,265 · 0 brisk</text>
+        <text class="w4cS" x="470" y="196">Steps drop 470 (5%). Brisk minutes</text>
+        <text class="w4cS" x="470" y="214">drop from 47 to 0. A step count cannot see pace.</text>
+        <text class="w4cN" x="30" y="284">Both traps are switches on the planner. Turn each on and watch which number moves and which one does not.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a pass mark misjudges a day near the plateau, and a step total hides a day with no brisk minute in it</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Trap 1: count it as 10,000 or nothing<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Switch it on and every rung on the ladder reads "target missed", including the best day at 9,735 steps and the wet-day plan at 7,150. On the curves, 7,150 reads 0.49 on the 60-and-over curve, close to its flat part, and Ding 2025 found 7,000 steps against 2,000 associated with a hazard ratio of 0.53. The pass mark throws all of that away because it is binary and set at a number no study chose.</p>
+        <p>For a team, the cost is worse than a wrong label: someone at 3,870 who adds 1,260 steps by getting off a stop early has made one of the largest moves on the whole curve, and a pass mark tells them they failed.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Trap 2: the slow shuffle<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Switch it on and every block is capped at 95 steps a minute, just under the brisk line. On the brisk-commute rung the day falls from 9,735 to 9,265 steps, a 5% drop, while brisk minutes fall from 47 to 0 and the week from 235 brisk minutes to 0. A step counter would barely notice; the WHO's weekly guideline would go from met to not met.</p>
+        <p>This is why session 2 counts pace and the planner reports brisk minutes in their own box. Whether pace adds to step count for long-term risk is still argued (session 1); public-health guidance is written in brisk minutes anyway, and the planner shows both.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>How little of a day is brisk.</strong> In the Women's Health Study cohort, Paluch's 2026 review notes, only 0.2% of a participant's day was spent at or above 100 steps a minute. Brisk minutes are rare in ordinary life, which is why one brisk commute leg is worth planning on purpose.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Run the planner, then write the result down</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Six steps. You run Ashgrove's ladder, check two numbers against the table, trigger both traps, then build your own day and read it. Everything runs in this page; nothing is sent anywhere.</p>
+
+<figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What the planner will and will not say. Between two published points it draws a straight line and labels the value interpolated, for example 7,150 steps reads 0.49 on the 60-and-over curve. Below the first point or past the last point it gives no value: 3,870 steps is below the under-60 curve's first point at 5,000, and 9,735 is past the 60-and-over curve's last point at 9,000.">
+        <defs>
+          <filter id="w4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="67" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="w4dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#806D29" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="w4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#262010" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .w4dH { font: 800 12px Inter, sans-serif; fill: #262010; }
+          .w4dL { font: 600 12px Inter, sans-serif; fill: #262010; }
+          .w4dS { font: 400 11px Inter, sans-serif; fill: #5C5440; }
+          .w4dB { font: 800 11px Inter, sans-serif; fill: #7A3418; }
+          .w4dV { font: 800 18px Inter, sans-serif; fill: #4E4214; }
+          .w4dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .w4dA { font: 700 11px Inter, sans-serif; fill: #4E4214; }
+          .w4dN { font: 400 12px Inter, sans-serif; fill: #5C5440; }
+        </style>
+        <text class="w4dH" x="30" y="30">THE PLANNER ONLY SPEAKS BETWEEN PUBLISHED POINTS</text>
+        <g filter="url(#w4dSk)" fill="none" stroke="#262010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M154.0 100 L598.0 100" stroke="#806D29" stroke-width="3"/>
+          <circle cx="154.0" cy="100" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="228.0" cy="100" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="302.0" cy="100" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="376.0" cy="100" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="450.0" cy="100" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="524.0" cy="100" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="598.0" cy="100" r="5" fill="#806D29" stroke="#806D29"/>
+          <path d="M80 100 L144.0 100" stroke="#D3CAB0" stroke-dasharray="3 6"/>
+          <path d="M608.0 100 L820 100" stroke="#D3CAB0" stroke-dasharray="3 6"/>
+          <path d="M302.0 190 L672.0 190" stroke="#806D29" stroke-width="3"/>
+          <circle cx="302.0" cy="190" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="376.0" cy="190" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="450.0" cy="190" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="524.0" cy="190" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="598.0" cy="190" r="5" fill="#806D29" stroke="#806D29"/>
+          <circle cx="672.0" cy="190" r="5" fill="#806D29" stroke="#806D29"/>
+          <path d="M80 190 L292.0 190" stroke="#D3CAB0" stroke-dasharray="3 6"/>
+          <path d="M682.0 190 L820 190" stroke="#D3CAB0" stroke-dasharray="3 6"/>
+          <circle cx="461.1" cy="100" r="8" fill="#F0A07C" stroke="#7A3418"/>
+          <circle cx="218.4" cy="190" r="8" fill="#F0A07C" stroke="#7A3418"/>
+          <circle cx="652.4" cy="100" r="8" fill="#F0A07C" stroke="#7A3418"/>
+        </g>
+        <text class="w4dL" x="80" y="70">60 and over: points 3,000 to 9,000</text>
+        <text class="w4dL" x="80" y="160">Under 60: points 5,000 to 10,000</text>
+        <text class="w4dB" x="461.1" y="128" text-anchor="middle">7,150: 0.49 interpolated</text>
+        <text class="w4dB" x="666.39" y="76" text-anchor="middle">9,735: past last point</text>
+        <text class="w4dB" x="218.38" y="218" text-anchor="middle">3,870: below first point</text>
+        <text class="w4dS" x="80" y="252" text-anchor="middle">2,000</text>
+        <text class="w4dS" x="228" y="252" text-anchor="middle">4,000</text>
+        <text class="w4dS" x="376" y="252" text-anchor="middle">6,000</text>
+        <text class="w4dS" x="524" y="252" text-anchor="middle">8,000</text>
+        <text class="w4dS" x="672" y="252" text-anchor="middle">10,000</text>
+        <text class="w4dS" x="820" y="252" text-anchor="middle">12,000</text>
+        <text class="w4dN" x="30" y="284">Solid: the published range. Dotted: where the planner says "no value" instead of guessing a trend.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - inside the published points the planner interpolates and says so; outside them it refuses to extrapolate</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Click each rung, left to right.</strong> Watch the total, the brisk minutes and both curve lines in the readout. Check the baseline against session 1.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · the ladder, as the planner prints it</span>Ashgrove baseline ........... 3,870 steps   0 brisk min   60+: 0.82
++ one stop early ............ 5,130         0             60+: 0.62
++ two walking meetings ...... 7,680         0             60+: 0.48
++ lunch walk ................ 9,255        15             60+: past the last point
++ brisk pace on the commute . 9,735        47             60+: past the last point
+Wet-day plan ................ 7,150        42             60+: 0.49</div>
+      </div>
+      <div class="step">
+        <p><strong>Read the week on the brisk-commute rung.</strong> The readout multiplies by five workdays.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · five workdays</span>Steps ............ 48,675
+Brisk minutes .... 235 of 150 (met)
+Wet-day week ..... 35,750 steps, 210 brisk minutes (met)</div>
+      </div>
+      <div class="step">
+        <p><strong>Trigger trap 1.</strong> Tick "Count it as 10,000 or nothing" and click through the rungs again. Write down how many rungs pass.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · the pass mark</span>Rungs that pass 10,000 or nothing: 0 of 6
+Wet-day plan under the rule: missed
+Wet-day plan on the curves: 0.49 (60 and over), 0.71 (under 60)</div>
+      </div>
+      <div class="step">
+        <p><strong>Trigger trap 2.</strong> Untick trap 1, choose "+ brisk pace on the commute", then tick "Slow shuffle".</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · the slow shuffle</span>Brisk-commute day ........ 9,735 steps, 47 brisk min
+Same day, slow shuffle ... 9,265 steps,  0 brisk min
+Week, slow shuffle ....... 0 of 150 brisk minutes (short)</div>
+      </div>
+      <div class="step">
+        <p><strong>Build your own day.</strong> Untick both switches. Set your desk hours, replace 250 with your own incidental guess if you have one, edit the blocks to your commute and walks from session 1's homework, and use the pace you counted in session 2. Then change the incidental guess to 150 and 400 and note how far the total moves.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · your day (your numbers will differ)</span>My planned day: ______ steps, ___ brisk min, week ___ of 150
+60 and over curve: ______     Under 60 curve: ______
+Total at 150 / 250 / 400 incidental an hour: ______ / ______ / ______</div>
+      </div>
+      <div class="step">
+        <p><strong>Write section 4 of Ashgrove's walking plan.</strong></p>
+        <div class="prompt-box good"><span class="label">★ Step 6 · Ashgrove walking plan, section 4</span>Planned day: 9,735 steps, 47 brisk min (235 a week, past 150).
+Wet day: 7,150 steps, 42 brisk min. Biggest gains: the first two changes.
+We read days on the curves, never as 10,000 or nothing, and we track
+brisk minutes separately because a step total cannot see pace.</div>
+      </div>
+    </div>
+
+    <div class="wlk-bench" data-rung="r0"></div>
+
+    <div class="callout tip">
+      <p><strong>Using a wheelchair or a mobility aid?</strong> The planner counts minutes and pace because that is how the step studies were measured. The guideline underneath is written in active minutes, and the WHO's 2020 guidelines include specific recommendations for people living with a disability. Count your active minutes in the brisk column and ignore the step curves, which were not built for you.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">20 min</span>
+    </div>
+    <ol>
+      <li><strong>Enter three real days</strong> from your session 1 log into the planner and write each day's total, brisk minutes and curve reading.</li>
+      <li><strong>Find your cheapest rung:</strong> the single change that moves your total the most for the fewest minutes. For most desk days it is the first one you add.</li>
+      <li><strong>Plan one bad-weather day</strong> in the planner: drop whatever you would skip in rain and see what is left. Session 5 builds this properly.</li>
+      <li><strong>Turn trap 1 on for your own best day</strong> and write one sentence on how you would explain to a colleague why the label is wrong.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">1 · Ashgrove's wet-day plan is 7,150 steps. What does the planner print with "10,000 or nothing" switched off?</p>
+      <button class="qopt" type="button">A · 0.49 on the 60-and-over curve and 0.71 on the under-60 curve, both interpolated</button>
+      <button class="qopt" type="button">B · Target missed</button>
+      <button class="qopt" type="button">C · A personal risk of 49%</button>
+      <button class="qopt" type="button">D · No value, because 7,150 is not a published point</button>
+      <p class="qwhy">7,150 lies between the 7,000 and 8,000 points on both curves, so the planner draws a straight line and labels the value interpolated. It is a hazard ratio against each curve's reference group, a population association, not a personal risk.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">2 · With "Slow shuffle" on, the brisk-commute day goes from 9,735 steps and 47 brisk minutes to what?</p>
+      <button class="qopt" type="button">A · 4,867 steps and 23 brisk minutes</button>
+      <button class="qopt" type="button">B · 9,735 steps and 0 brisk minutes</button>
+      <button class="qopt" type="button">C · 9,265 steps and 0 brisk minutes</button>
+      <button class="qopt" type="button">D · 10,000 steps and 47 brisk minutes</button>
+      <p class="qwhy">Capping every block at 95 steps a minute removes 470 steps (about 5%) and every brisk minute, because 95 is under the 100 line. The step total barely moves; the pace measure collapses.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · A day of 9,735 steps on the 60-and-over curve reads "past the last published point". Why?</p>
+      <button class="qopt" type="button">A · The engine has a bug above 9,000</button>
+      <button class="qopt" type="button">B · Risk goes back up after 9,000 steps</button>
+      <button class="qopt" type="button">C · Older adults should not walk more than 9,000 steps</button>
+      <button class="qopt" type="button">D · The published points for that curve stop at 9,000, and the planner never extrapolates beyond them</button>
+      <p class="qwhy">The 2026 review states older-adult values up to 9,000 steps. Rather than invent a value, the planner shows the last point (0.45) and says the day is past it. The review notes older adults may still gain a little beyond 8,000.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Paluch AE, et al. (2026), Exerc Sport Sci Rev 54(1):15-25</span><span class="note">The 11 curve points, device variability, the 0.2% brisk figure; read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Tudor-Locke C, et al. (2019), IJBNPA 16:8</span><span class="note">100 steps a minute as the brisk line; read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Bull FC, et al. (2020), WHO 2020 guidelines</span><span class="note">150 minutes a week, disability recommendations; abstract read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Saint-Maurice PF, et al. (2020), JAMA 323(12):1151-1160</span><span class="note">8,000 and 12,000 against 4,000 steps; read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Ding D, et al. (2025), Lancet Public Health 10(8):e668-e681</span><span class="note">7,000 against 2,000 steps; abstract read at source</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Ashgrove ladder and the incidental-steps guess</span><span class="note">Constructed and modelled; every value computed in the page and matched by a Python reference</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Minutes x pace</b><span>Each walk's steps; plus a modelled incidental guess for desk hours.</span></div>
+      <div class="cheat-item"><b>Two outputs</b><span>Place on the curves, and brisk minutes against 150 a week.</span></div>
+      <div class="cheat-item"><b>Early rungs move most</b><span>3,870 to 7,680 crosses the steep part; later rungs add brisk minutes.</span></div>
+      <div class="cheat-item"><b>No pass mark</b><span>10,000 or nothing fails all six rungs, including 7,150 at 0.49.</span></div>
+      <div class="cheat-item"><b>Pace is invisible to a count</b><span>Slow shuffle: 9,735 to 9,265 steps, 47 to 0 brisk minutes.</span></div>
+      <div class="cheat-item"><b>Only between points</b><span>Interpolated inside the published range, no value outside it.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The planned day assumes dry weather and a free lunch hour. Session 5 stacks walks into routines you already have, the commute, the lunch break, the stairs, and builds the version that survives rain and heat, which the planner already knows as 7,150 steps and 42 brisk minutes.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-walking-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="03-walking-meetings.html">← Prev: Walking meetings: when they work and when they don't</a> &nbsp;·&nbsp; <a href="05-commute-lunch-and-weather.html">Next: The commute, the lunch walk and the weather →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/wlk-sample.js?v=1"></script>
+<script src="../assets/wlk-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

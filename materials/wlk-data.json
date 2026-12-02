@@ -1,0 +1,243 @@
+{
+ "curves": {
+  "older": {
+   "label": "Adults 60 and over",
+   "ref": 3000,
+   "points": [
+    [
+     3000,
+     1.0
+    ],
+    [
+     4000,
+     0.79
+    ],
+    [
+     5000,
+     0.63
+    ],
+    [
+     6000,
+     0.54
+    ],
+    [
+     7000,
+     0.49
+    ],
+    [
+     8000,
+     0.47
+    ],
+    [
+     9000,
+     0.45
+    ]
+   ],
+   "source": "Paluch et al. 2026, Exerc Sport Sci Rev 54(1):15-25, text on Figure 2: risk 21, 37, 46, 51, 53, 55% lower at 4,000 to 9,000 steps vs 3,000"
+  },
+  "younger": {
+   "label": "Adults under 60",
+   "ref": 5000,
+   "points": [
+    [
+     5000,
+     1.0
+    ],
+    [
+     6000,
+     0.84
+    ],
+    [
+     7000,
+     0.72
+    ],
+    [
+     8000,
+     0.66
+    ],
+    [
+     9000,
+     0.63
+    ],
+    [
+     10000,
+     0.64
+    ]
+   ],
+   "source": "Paluch et al. 2026, Exerc Sport Sci Rev 54(1):15-25, text on Figure 2: risk 16, 28, 34, 37, 36% lower at 6,000 to 10,000 steps vs 5,000"
+  }
+ },
+ "params": {
+  "briskCadence": 100,
+  "shuffleCadence": 95,
+  "incidentalPerHour": 250,
+  "deskHours": 9,
+  "workdays": 5,
+  "whoWeeklyMin": 150,
+  "tenK": 10000
+ },
+ "rungs": [
+  {
+   "id": "r0",
+   "label": "Ashgrove baseline",
+   "blocks": [
+    {
+     "id": "commute",
+     "label": "Commute walking legs (4 x 4-5 min)",
+     "minutes": 18,
+     "cadence": 90,
+     "kind": "commute"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "label": "+ one stop early",
+   "blocks": [
+    {
+     "id": "commute",
+     "label": "Commute walking legs (4 x 4-5 min)",
+     "minutes": 18,
+     "cadence": 90,
+     "kind": "commute"
+    },
+    {
+     "id": "early",
+     "label": "One stop early, both ways",
+     "minutes": 14,
+     "cadence": 90,
+     "kind": "commute"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "label": "+ two walking meetings",
+   "blocks": [
+    {
+     "id": "commute",
+     "label": "Commute walking legs (4 x 4-5 min)",
+     "minutes": 18,
+     "cadence": 90,
+     "kind": "commute"
+    },
+    {
+     "id": "early",
+     "label": "One stop early, both ways",
+     "minutes": 14,
+     "cadence": 90,
+     "kind": "commute"
+    },
+    {
+     "id": "meet",
+     "label": "Two walking meetings (2 x 15 min)",
+     "minutes": 30,
+     "cadence": 85,
+     "kind": "meeting"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "+ lunch walk",
+   "blocks": [
+    {
+     "id": "commute",
+     "label": "Commute walking legs (4 x 4-5 min)",
+     "minutes": 18,
+     "cadence": 90,
+     "kind": "commute"
+    },
+    {
+     "id": "early",
+     "label": "One stop early, both ways",
+     "minutes": 14,
+     "cadence": 90,
+     "kind": "commute"
+    },
+    {
+     "id": "meet",
+     "label": "Two walking meetings (2 x 15 min)",
+     "minutes": 30,
+     "cadence": 85,
+     "kind": "meeting"
+    },
+    {
+     "id": "lunch",
+     "label": "Lunch walk",
+     "minutes": 15,
+     "cadence": 105,
+     "kind": "lunch"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "label": "+ brisk pace on the commute",
+   "blocks": [
+    {
+     "id": "commute",
+     "label": "Commute walking legs (4 x 4-5 min)",
+     "minutes": 18,
+     "cadence": 105,
+     "kind": "commute"
+    },
+    {
+     "id": "early",
+     "label": "One stop early, both ways",
+     "minutes": 14,
+     "cadence": 105,
+     "kind": "commute"
+    },
+    {
+     "id": "meet",
+     "label": "Two walking meetings (2 x 15 min)",
+     "minutes": 30,
+     "cadence": 85,
+     "kind": "meeting"
+    },
+    {
+     "id": "lunch",
+     "label": "Lunch walk",
+     "minutes": 15,
+     "cadence": 105,
+     "kind": "lunch"
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Wet-day plan",
+   "blocks": [
+    {
+     "id": "commute",
+     "label": "Commute walking legs (4 x 4-5 min)",
+     "minutes": 18,
+     "cadence": 105,
+     "kind": "commute"
+    },
+    {
+     "id": "early",
+     "label": "One stop early, both ways",
+     "minutes": 14,
+     "cadence": 105,
+     "kind": "commute"
+    },
+    {
+     "id": "loop",
+     "label": "Indoor corridor loop (seated meetings)",
+     "minutes": 10,
+     "cadence": 100,
+     "kind": "indoor"
+    },
+    {
+     "id": "stairs",
+     "label": "Stairs between floors (3 x 2 min)",
+     "minutes": 6,
+     "cadence": 90,
+     "kind": "stairs"
+    }
+   ]
+  }
+ ]
+}

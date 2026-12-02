@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="How much walking the studies actually support, at what pace, and how to fit it into a desk day: walking meetings, the commute and a habit a team keeps. Six sessions with a step planner computed in your browser on published curves. Habits, not medical advice. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Walking with Phoebe">
+<meta property="og:description" content="10,000 steps began as a pedometer's trade name. A desk day goes from 3,870 to 9,735 steps in five changes, and a 10,000-or-nothing rule calls every one a miss.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-walking-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-walking-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Walking with Phoebe">
+<meta name="twitter:description" content="Steps, pace, walking meetings, the commute and a team habit, read against published curves.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-walking-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Walking with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=2">
+<style>
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--amber); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Move</div>
+    <h1>Learn <span class="accent">Walking</span> with Phoebe</h1>
+    <p class="sub">How much walking the studies actually support, at what pace, and how to fit it into a desk day: walking meetings, the commute and a habit a team keeps. Six sessions follow one constructed design office, Ashgrove Studio, whose staff mostly log under 4,000 steps a day. The centre is a step planner that builds a day from walking blocks in your browser and reads it against two published dose-response curves, with two switches that show how a pass mark and a step total misjudge a good day. Habits, not medical advice.</p>
+    <div class="chip-row">
+      <span class="chip level">🚶 Desk workers</span>
+      <span class="chip audience">Team leads who set meeting norms</span>
+      <span class="chip time">6 x 45 min</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="11">11</b><span>published curve values</span></div>
+      <div class="stat"><b data-count="3870">3870</b><span>steps in the baseline day</span></div>
+      <div class="stat"><b data-count="9735">9735</b><span>steps after five changes</span></div>
+      <div class="stat"><b data-count="0">0</b><span>rungs passing 10,000 or nothing</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="callout tip" style="margin-top:0">
+      <p><strong>Not medical advice.</strong> These pages explain what research has found about walking and daily steps. They do not diagnose or treat anything and make no weight-loss claims. If you have a heart, lung or joint condition, pain, an injury, or any symptom that worries you, talk to a clinician before changing how much or how fast you walk.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🎯 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from "where did 10,000 come from?" to a norm a team keeps</span></h2>
+      <p class="plede">The running case is <strong>Ashgrove Studio</strong>, a constructed 12-person design office with back-to-back meetings and a 20-minute train commute for half the team. Each session adds one section to Ashgrove's walking plan, and the last one turns it into a one-page team norm.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-where-10000-steps-came-from.html" style="--diff:#34D399">
+        <span class="cicon">👣</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>Where 10,000 steps came from, and what the studies say instead</h3>
+        <p>A pedometer's trade name; the dose-response curves from large step studies; where the curve bends by age; what the sources still disagree on. Build-along: Ashgrove's desk day in steps.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-steps-per-minute.html" style="--diff:#34D399">
+        <span class="cicon">⏱️</span>
+        <span class="cnum">Session 2 · foundations</span>
+        <h3>Pace: steps per minute, and when a walk counts as brisk</h3>
+        <p>The 100-steps-a-minute line, the talk test, and why minutes at pace and total steps are two different measures. Build-along: count your own brisk cadence with a phone stopwatch.</p>
+        <span class="meta"><span class="pill">your brisk pace</span></span>
+      </a>
+      <a class="course-card" href="courses/03-walking-meetings.html" style="--diff:#FBBF24">
+        <span class="cicon">🗣️</span>
+        <span class="cnum">Session 3 · core</span>
+        <h3>Walking meetings: when they work and when they don't</h3>
+        <p>Which meetings suit a walk, why a seated option is always on the table, and what one well-known study found about walking and ideas. Build-along: two Ashgrove meetings become walks.</p>
+        <span class="meta"><span class="pill">two walking meetings</span></span>
+      </a>
+      <a class="course-card" href="courses/04-the-step-planner.html" style="--diff:#FB923C">
+        <span class="cicon">🧭</span>
+        <span class="cnum">Session 4 · bench night</span>
+        <h3>The step planner</h3>
+        <p>Build a day from walking blocks; steps, brisk minutes and a five-day week computed live and read on two published curves; two switches that misjudge a good day. Build-along: the planned day.</p>
+        <span class="meta"><span class="pill amber">★ the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/05-commute-lunch-and-weather.html" style="--diff:#FB923C">
+        <span class="cicon">🌦️</span>
+        <span class="cnum">Session 5 · applied</span>
+        <h3>The commute, the lunch walk and the weather</h3>
+        <p>Stacking walks onto routines you already have, one stop early, the stairs, and a plan that survives rain and heat, with safety basics. Build-along: Ashgrove's wet-day plan.</p>
+        <span class="meta"><span class="pill">the wet-day plan</span></span>
+      </a>
+      <a class="course-card" href="courses/06-a-walking-habit-a-team-keeps.html" style="--diff:#F87171">
+        <span class="cicon">🤝</span>
+        <span class="cnum">Session 6 · capstone</span>
+        <h3>A walking habit a team keeps</h3>
+        <p>Cue and small start, tracking without leaderboards that shame, what a team norm can and cannot ask, and why step data is personal. Capstone: Ashgrove's one-page walking norm, scored on the planner.</p>
+        <span class="meta"><span class="pill amber">🔒 the team norm</span></span>
+      </a>
+    </div>
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>bench and applied</span>
+      <span><i style="background:#F87171"></i>capstone</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps means you can explain where 10,000 came from, find your brisk pace, run a fair walking meeting, plan a day on published curves, keep it in bad weather, and set a team norm that nobody has to be ashamed of. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="not-this">
+      <h3>What this is not, so you land in the right place 🧭</h3>
+      <table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>What does sitting all day do, and what about posture and desk breaks?</td><td><a href="https://phoebefu6.github.io/learn-office-energy-with-phoebe/">Office Energy ↗</a></td></tr>
+        <tr><td>How do I protect my attention and focus at work?</td><td><a href="https://phoebefu6.github.io/learn-focus-with-phoebe/">Focus ↗</a></td></tr>
+        <tr><td>How do I handle stress and recover from it?</td><td><a href="https://phoebefu6.github.io/learn-stress-control-with-phoebe/">Stress Control ↗</a></td></tr>
+        <tr><td>How do I plan my calendar and protect time?</td><td><a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/">Time Management ↗</a></td></tr>
+        <tr><td>I have pain, an injury or a condition and want to know how much to walk</td><td>a clinician who can examine you</td></tr>
+        <tr><td><strong>How much should I walk, how fast, and how do I fit it into a desk day, for me or my team?</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">One track. These are the shortest routes to what each role needs first.</p>
+      <div class="path"><b>🚶 I sit at a desk and want to walk more</b>
+        <a class="pstep" href="courses/01-where-10000-steps-came-from.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-steps-per-minute.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-the-step-planner.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-commute-lunch-and-weather.html">5</a>
+        <span style="font-size:.82rem;color:var(--muted)">self path: the evidence, your pace, your planned day, the bad-weather version</span>
+      </div>
+      <div class="path"><b>👥 I lead a team and set its norms</b>
+        <a class="pstep" href="courses/01-where-10000-steps-came-from.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-walking-meetings.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-the-step-planner.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-a-walking-habit-a-team-keeps.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">team path: why no pass mark, fair walking meetings, the planner, a norm people keep</span>
+      </div>
+      <div class="path"><b>🎯 The whole walking plan</b>
+        <a class="pstep" href="courses/01-where-10000-steps-came-from.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-steps-per-minute.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-walking-meetings.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-the-step-planner.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-commute-lunch-and-weather.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-a-walking-habit-a-team-keeps.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">baseline, pace, meetings, planned day, wet day, team norm</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is honest here 🧾</h2>
+      <p class="plede">Ashgrove is invented, and every page that uses it says so. The studies are real, read at source, and observational: they show associations, not causes.</p>
+    </div>
+    <table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+      <tr><td>Ashgrove Studio, its people and its day</td><td><strong>Constructed</strong> for these pages and labelled every time</td></tr>
+      <tr><td>The two curves on the planner: risk at every 1,000 steps, adults 60 and over and under 60</td><td><strong>Published numbers</strong> from Paluch et al. 2026, copied as printed; straight lines between them are labelled interpolated, nothing past them</td></tr>
+      <tr><td>Incidental steps per desk hour</td><td><strong>Modelled</strong>: a stated guess you can change on the planner</td></tr>
+      <tr><td>Every number on the planner</td><td><strong>Really computed</strong> in your browser; a separate Python reference reproduces every value</td></tr>
+      <tr><td>Where the curve flattens, and whether pace matters beyond step count</td><td><strong>Contested</strong>: the sessions set the studies side by side and do not pick a winner</td></tr>
+    </table>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole course at a glance - hover a session to spotlight its concepts, click any node to jump in.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-walking-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-office-energy-with-phoebe/">Office Energy ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-focus-with-phoebe/">Focus ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-sleep-basics-with-phoebe/">Sleep Basics ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+  "title": "Walking",
+  "centerColor": "#4E4214",
+  "sessions": [
+    {
+      "label": "Where 10,000\ncame from",
+      "href": "courses/01-where-10000-steps-came-from.html",
+      "color": "#34D399",
+      "concepts": [
+        {
+          "label": "A trade name",
+          "href": "courses/01-where-10000-steps-came-from.html"
+        },
+        {
+          "label": "The curve bends",
+          "href": "courses/01-where-10000-steps-came-from.html"
+        },
+        {
+          "label": "Where it bends, argued",
+          "href": "courses/01-where-10000-steps-came-from.html"
+        }
+      ]
+    },
+    {
+      "label": "Steps per\nminute",
+      "href": "courses/02-steps-per-minute.html",
+      "color": "#34D399",
+      "concepts": [
+        {
+          "label": "100 steps a minute",
+          "href": "courses/02-steps-per-minute.html"
+        },
+        {
+          "label": "The talk test",
+          "href": "courses/02-steps-per-minute.html"
+        },
+        {
+          "label": "Minutes vs steps",
+          "href": "courses/02-steps-per-minute.html"
+        }
+      ]
+    },
+    {
+      "label": "Walking\nmeetings",
+      "href": "courses/03-walking-meetings.html",
+      "color": "#FBBF24",
+      "concepts": [
+        {
+          "label": "Which meetings suit",
+          "href": "courses/03-walking-meetings.html"
+        },
+        {
+          "label": "Always a seated option",
+          "href": "courses/03-walking-meetings.html"
+        },
+        {
+          "label": "Walking and ideas",
+          "href": "courses/03-walking-meetings.html"
+        }
+      ]
+    },
+    {
+      "label": "The step\nplanner",
+      "href": "courses/04-the-step-planner.html",
+      "color": "#FB923C",
+      "concepts": [
+        {
+          "label": "Minutes x pace",
+          "href": "courses/04-the-step-planner.html"
+        },
+        {
+          "label": "The Ashgrove ladder",
+          "href": "courses/04-the-step-planner.html"
+        },
+        {
+          "label": "Two traps",
+          "href": "courses/04-the-step-planner.html"
+        }
+      ]
+    },
+    {
+      "label": "Commute, lunch,\nweather",
+      "href": "courses/05-commute-lunch-and-weather.html",
+      "color": "#FB923C",
+      "concepts": [
+        {
+          "label": "Stack on routines",
+          "href": "courses/05-commute-lunch-and-weather.html"
+        },
+        {
+          "label": "Stairs and one stop",
+          "href": "courses/05-commute-lunch-and-weather.html"
+        },
+        {
+          "label": "Wet and hot days",
+          "href": "courses/05-commute-lunch-and-weather.html"
+        }
+      ]
+    },
+    {
+      "label": "A habit a\nteam keeps",
+      "href": "courses/06-a-walking-habit-a-team-keeps.html",
+      "color": "#F87171",
+      "concepts": [
+        {
+          "label": "Cue and small start",
+          "href": "courses/06-a-walking-habit-a-team-keeps.html"
+        },
+        {
+          "label": "No shaming boards",
+          "href": "courses/06-a-walking-habit-a-team-keeps.html"
+        },
+        {
+          "label": "Step data is health data",
+          "href": "courses/06-a-walking-habit-a-team-keeps.html"
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
